@@ -80,7 +80,7 @@ TG_PASSWORD = "..."
 streamlit run app.py
 ```
 
-Loading the CSVs into TigerGraph and installing a `trace_lineage` query are manual steps that are not scripted here. The current `data/*.csv` files in the repository are the output of `generate_graph.py`/`parse_repo.py` as committed; regenerate them if you change either script.
+Loading the CSVs into TigerGraph and installing a `trace_lineage` query are manual steps that are not scripted here. The `data/*.csv` files committed here are `parse_repo.py` output (headers `id,path,content` etc.); `Edges_InjectsContext.csv` holds the single planted edge. `generate_graph.py` uses different column names, so do not mix its output with the committed files.
 
 ## Next steps
 
