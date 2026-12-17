@@ -1,0 +1,67 @@
+-- TigerGraph Loading Job for RepoGraph
+-- Loads the 6 canonical CSV files produced by src/parse_repo.py or src/generate_graph.py.
+
+USE GRAPH RepoGraph
+
+DROP JOB load_repo_graph
+
+CREATE LOADING JOB load_repo_graph FOR GRAPH RepoGraph {
+    DEFINE FILENAME f_files;
+    DEFINE FILENAME f_functions;
+    DEFINE FILENAME f_prompts;
+    DEFINE FILENAME e_calls;
+    DEFINE FILENAME e_resides_in;
+    DEFINE FILENAME e_injects_context;
+
+    LOAD f_files TO VERTEX File VALUES (
+        $"id",
+        $"path",
+        $"content"
+    ) USING SEPARATOR=",", HEADER="true", QUOTE="double", EOL="\n";
+
+    LOAD f_functions TO VERTEX Function VALUES (
+        $"id",
+        $"name",
+        $"code"
+    ) USING SEPARATOR=",", HEADER="true", QUOTE="double", EOL="\n";
+
+    LOAD f_prompts TO VERTEX Prompt VALUES (
+        $"id",
+        $"content"
+    ) USING SEPARATOR=",", HEADER="true", QUOTE="double", EOL="\n";
+
+    LOAD e_calls TO EDGE CALLS VALUES (
+        $"source",
+        $"target",
+        $"type"
+    ) USING SEPARATOR=",", HEADER="true", QUOTE="double", EOL="\n";
+
+    LOAD e_resides_in TO EDGE RESIDES_IN VALUES (
+        $"source" Function,
+        $"target" File,
+        $"type"
+    ) WHERE $"source" LIKE "FUNC_%"
+      USING SEPARATOR=",", HEADER="true", QUOTE="double", EOL="\n";
+
+    LOAD e_resides_in TO EDGE RESIDES_IN VALUES (
+        $"source" Prompt,
+        $"target" File,
+        $"type"
+    ) WHERE $"source" LIKE "PRMPT_%"
+      USING SEPARATOR=",", HEADER="true", QUOTE="double", EOL="\n";
+
+    LOAD e_injects_context TO EDGE INJECTS_CONTEXT VALUES (
+        $"source",
+        $"target",
+        $"type"
+    ) USING SEPARATOR=",", HEADER="true", QUOTE="double", EOL="\n";
+}
+
+-- Example execution:
+-- RUN LOADING JOB load_repo_graph USING
+--   f_files="data/Nodes_Files.csv",
+--   f_functions="data/Nodes_Functions.csv",
+--   f_prompts="data/Nodes_Prompts.csv",
+--   e_calls="data/Edges_Calls.csv",
+--   e_resides_in="data/Edges_ResidesIn.csv",
+--   e_injects_context="data/Edges_InjectsContext.csv"

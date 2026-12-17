@@ -6,3 +6,5 @@ __pycache__/
 data/langchain_repo
 .streamlit/
 data/chroma_db/
+.pytest_cache/
+.ruff_cache/

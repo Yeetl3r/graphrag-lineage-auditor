@@ -1,0 +1,53 @@
+-- TigerGraph Schema Definition for graphrag-lineage-auditor
+-- Graph name: RepoGraph
+-- Canonical node types: File, Function, Prompt
+-- Canonical edge types: CALLS, RESIDES_IN, INJECTS_CONTEXT (with reverse edges for bidirectional traversal)
+
+CREATE VERTEX File (
+    PRIMARY_ID id STRING,
+    path STRING,
+    content STRING
+) WITH primary_id_as_attribute="true"
+
+CREATE VERTEX Function (
+    PRIMARY_ID id STRING,
+    name STRING,
+    code STRING
+) WITH primary_id_as_attribute="true"
+
+CREATE VERTEX Prompt (
+    PRIMARY_ID id STRING,
+    content STRING
+) WITH primary_id_as_attribute="true"
+
+CREATE DIRECTED EDGE CALLS (
+    FROM Function,
+    TO Function,
+    edge_type STRING
+) WITH REVERSE_EDGE="CALLED_BY"
+
+CREATE DIRECTED EDGE RESIDES_IN (
+    FROM Function,
+    TO File |
+    FROM Prompt,
+    TO File,
+    edge_type STRING
+) WITH REVERSE_EDGE="CONTAINS_ENTITY"
+
+CREATE DIRECTED EDGE INJECTS_CONTEXT (
+    FROM Function,
+    TO Prompt,
+    edge_type STRING
+) WITH REVERSE_EDGE="INJECTED_BY"
+
+CREATE GRAPH RepoGraph (
+    File,
+    Function,
+    Prompt,
+    CALLS,
+    CALLED_BY,
+    RESIDES_IN,
+    CONTAINS_ENTITY,
+    INJECTS_CONTEXT,
+    INJECTED_BY
+)

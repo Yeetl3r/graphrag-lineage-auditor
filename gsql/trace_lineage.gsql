@@ -1,0 +1,118 @@
+-- Parameterized multi-hop lineage traversal query for RepoGraph.
+-- Supports forward tracing from an entry function name, backward tracing from a target prompt
+-- substring, or combined filtering when both parameters are supplied.
+
+USE GRAPH RepoGraph
+
+DROP QUERY trace_lineage
+
+CREATE QUERY trace_lineage(
+    STRING start_func_name = "",
+    STRING target_prompt_substr = "",
+    INT max_hops = 6
+) FOR GRAPH RepoGraph {
+
+    TYPEDEF TUPLE<STRING source_id, STRING source_label, STRING target_id, STRING target_label, STRING edge_type, INT hop> LineageEdge;
+
+    OrAccum @visited_fwd = FALSE;
+    OrAccum @visited_bwd = FALSE;
+    MinAccum<INT> @dist_from_start;
+    MinAccum<INT> @dist_to_prompt;
+    SetAccum<STRING> @file_paths;
+    SetAccum<LineageEdge> @@lineage_edges;
+    SetAccum<VERTEX> @@result_nodes;
+
+    INT hop = 0;
+
+    -- Step 1: Identify target prompts (either matching target_prompt_substr or all prompts with incoming injections)
+    AllPrompts = {Prompt.*};
+    TargetPrompts = SELECT p FROM AllPrompts:p
+        WHERE (target_prompt_substr == "" OR p.content LIKE ("%" + target_prompt_substr + "%") OR p.id == target_prompt_substr);
+
+    -- Step 2: Backward traversal from target prompts to locate sink functions and upstream callers
+    BwdFrontier = SELECT f FROM TargetPrompts:p -(INJECTED_BY:e)- Function:f
+        ACCUM
+            p.@visited_bwd += TRUE,
+            p.@dist_to_prompt += 0,
+            f.@visited_bwd += TRUE,
+            f.@dist_to_prompt += 1;
+
+    hop = 1;
+    WHILE BwdFrontier.size() > 0 AND hop < max_hops DO
+        hop = hop + 1;
+        BwdFrontier = SELECT caller FROM BwdFrontier:callee -(CALLED_BY:e)- Function:caller
+            WHERE caller.@visited_bwd == FALSE
+            ACCUM
+                caller.@visited_bwd += TRUE,
+                caller.@dist_to_prompt += hop;
+    END;
+
+    -- Step 3: Choose starting function set
+    AllFuncs = {Function.*};
+    IF start_func_name != "" THEN
+        StartFuncs = SELECT f FROM AllFuncs:f
+            WHERE (f.name == start_func_name OR f.id == start_func_name)
+              AND f.@visited_bwd == TRUE
+            ACCUM
+                f.@visited_fwd += TRUE,
+                f.@dist_from_start += 0;
+    ELSE
+        -- Default to highest-distance upstream callers that can reach a target prompt
+        StartFuncs = SELECT f FROM AllFuncs:f
+            WHERE f.@visited_bwd == TRUE AND f.inDegree("CALLS") == 0
+            ACCUM
+                f.@visited_fwd += TRUE,
+                f.@dist_from_start += 0;
+
+        IF StartFuncs.size() == 0 THEN
+            StartFuncs = SELECT f FROM AllFuncs:f
+                WHERE f.@visited_bwd == TRUE
+                ACCUM
+                    f.@visited_fwd += TRUE,
+                    f.@dist_from_start += 0;
+        END;
+    END;
+
+    -- Step 4: Forward traversal restricted to nodes on paths toward target prompts
+    FwdFrontier = StartFuncs;
+    hop = 0;
+    WHILE FwdFrontier.size() > 0 AND hop < max_hops DO
+        hop = hop + 1;
+
+        -- Follow CALLS edges toward nodes that reach a target prompt
+        NextFuncs = SELECT callee FROM FwdFrontier:caller -(CALLS:e)- Function:callee
+            WHERE callee.@visited_bwd == TRUE
+            ACCUM
+                @@lineage_edges += LineageEdge(caller.id, caller.name, callee.id, callee.name, "CALLS", hop),
+                @@result_nodes += caller,
+                @@result_nodes += callee,
+                callee.@dist_from_start += hop
+            POST-ACCUM
+                callee.@visited_fwd += TRUE;
+
+        -- Follow INJECTS_CONTEXT edges into target prompts
+        ReachedPrompts = SELECT p FROM FwdFrontier:caller -(INJECTS_CONTEXT:e)- TargetPrompts:p
+            ACCUM
+                @@lineage_edges += LineageEdge(caller.id, caller.name, p.id, p.content, "INJECTS_CONTEXT", hop),
+                @@result_nodes += caller,
+                @@result_nodes += p;
+
+        FwdFrontier = SELECT f FROM NextFuncs:f WHERE f.@dist_from_start == hop;
+    END;
+
+    -- Step 5: Attach residing File paths for all traversed Functions and Prompts
+    ResultSet = {@@result_nodes};
+    AttachedFiles = SELECT fl FROM ResultSet:n -(RESIDES_IN:e)- File:fl
+        ACCUM
+            n.@file_paths += fl.path;
+
+    ResultFuncs = SELECT f FROM ResultSet:f WHERE f.type == "Function";
+    ResultPrompts = SELECT p FROM ResultSet:p WHERE p.type == "Prompt";
+
+    PRINT @@lineage_edges AS edges;
+    PRINT ResultFuncs[ResultFuncs.id, ResultFuncs.name, ResultFuncs.@dist_from_start, ResultFuncs.@file_paths] AS functions;
+    PRINT ResultPrompts[ResultPrompts.id, ResultPrompts.content, ResultPrompts.@file_paths] AS prompts;
+    PRINT AttachedFiles[AttachedFiles.id, AttachedFiles.path] AS files;
+}
+
+INSTALL QUERY trace_lineage

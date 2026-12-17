@@ -11,3 +11,5 @@ streamlit-agraph
 pyTigerGraph
 python-dotenv
 pandas
+numpy
+scikit-learn

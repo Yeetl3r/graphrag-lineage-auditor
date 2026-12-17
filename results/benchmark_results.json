@@ -1,0 +1,1648 @@
+{
+  "metadata": {
+    "generated_at_utc": "2026-12-17T13:17:39.987883+00:00",
+    "seed": 42,
+    "num_cases": 18,
+    "depth_range": [
+      2,
+      6
+    ],
+    "timing_repeats_per_case": 5,
+    "tokenizer": "regex_word_punct",
+    "suite_graph_stats": {
+      "files": 152,
+      "functions": 926,
+      "prompts": 78,
+      "call_edges": 1089,
+      "inject_edges": 18,
+      "tfidf_chunks": 1156
+    },
+    "index_build_ms": {
+      "local_graphrag": 3.82,
+      "tfidf": 449.43
+    }
+  },
+  "summary": {
+    "local_graphrag": {
+      "overall": {
+        "num_cases": 18,
+        "cases_with_full_chain": 18,
+        "exact_path_recall": 1.0,
+        "exact_ordered_path_rate": 1.0,
+        "hop_coverage_precision": 1.0,
+        "hop_coverage_recall": 1.0,
+        "hop_coverage_f1": 1.0,
+        "mean_retrieved_tokens": 276.44,
+        "mean_latency_ms": 0.1625,
+        "median_latency_ms": 0.1614
+      },
+      "by_depth": {
+        "depth_2": {
+          "num_cases": 3,
+          "cases_with_full_chain": 3,
+          "exact_path_recall": 1.0,
+          "exact_ordered_path_rate": 1.0,
+          "hop_coverage_precision": 1.0,
+          "hop_coverage_recall": 1.0,
+          "hop_coverage_f1": 1.0,
+          "mean_retrieved_tokens": 175.33,
+          "mean_latency_ms": 0.1622,
+          "median_latency_ms": 0.1596
+        },
+        "depth_3": {
+          "num_cases": 4,
+          "cases_with_full_chain": 4,
+          "exact_path_recall": 1.0,
+          "exact_ordered_path_rate": 1.0,
+          "hop_coverage_precision": 1.0,
+          "hop_coverage_recall": 1.0,
+          "hop_coverage_f1": 1.0,
+          "mean_retrieved_tokens": 226,
+          "mean_latency_ms": 0.1602,
+          "median_latency_ms": 0.1612
+        },
+        "depth_4": {
+          "num_cases": 4,
+          "cases_with_full_chain": 4,
+          "exact_path_recall": 1.0,
+          "exact_ordered_path_rate": 1.0,
+          "hop_coverage_precision": 1.0,
+          "hop_coverage_recall": 1.0,
+          "hop_coverage_f1": 1.0,
+          "mean_retrieved_tokens": 276,
+          "mean_latency_ms": 0.1623,
+          "median_latency_ms": 0.1608
+        },
+        "depth_5": {
+          "num_cases": 4,
+          "cases_with_full_chain": 4,
+          "exact_path_recall": 1.0,
+          "exact_ordered_path_rate": 1.0,
+          "hop_coverage_precision": 1.0,
+          "hop_coverage_recall": 1.0,
+          "hop_coverage_f1": 1.0,
+          "mean_retrieved_tokens": 327,
+          "mean_latency_ms": 0.1666,
+          "median_latency_ms": 0.1658
+        },
+        "depth_6": {
+          "num_cases": 3,
+          "cases_with_full_chain": 3,
+          "exact_path_recall": 1.0,
+          "exact_ordered_path_rate": 1.0,
+          "hop_coverage_precision": 1.0,
+          "hop_coverage_recall": 1.0,
+          "hop_coverage_f1": 1.0,
+          "mean_retrieved_tokens": 378,
+          "mean_latency_ms": 0.1607,
+          "median_latency_ms": 0.1621
+        }
+      }
+    },
+    "tfidf_top5": {
+      "overall": {
+        "num_cases": 18,
+        "cases_with_full_chain": 0,
+        "exact_path_recall": 0.0,
+        "exact_ordered_path_rate": 0.0,
+        "hop_coverage_precision": 0.1889,
+        "hop_coverage_recall": 0.1894,
+        "hop_coverage_f1": 0.1854,
+        "mean_retrieved_tokens": 190.39,
+        "mean_latency_ms": 0.3009,
+        "median_latency_ms": 0.3001
+      },
+      "by_depth": {
+        "depth_2": {
+          "num_cases": 3,
+          "cases_with_full_chain": 0,
+          "exact_path_recall": 0.0,
+          "exact_ordered_path_rate": 0.0,
+          "hop_coverage_precision": 0.2333,
+          "hop_coverage_recall": 0.3333,
+          "hop_coverage_f1": 0.2738,
+          "mean_retrieved_tokens": 188.67,
+          "mean_latency_ms": 0.3133,
+          "median_latency_ms": 0.3087
+        },
+        "depth_3": {
+          "num_cases": 4,
+          "cases_with_full_chain": 0,
+          "exact_path_recall": 0.0,
+          "exact_ordered_path_rate": 0.0,
+          "hop_coverage_precision": 0.225,
+          "hop_coverage_recall": 0.25,
+          "hop_coverage_f1": 0.2361,
+          "mean_retrieved_tokens": 179,
+          "mean_latency_ms": 0.308,
+          "median_latency_ms": 0.3083
+        },
+        "depth_4": {
+          "num_cases": 4,
+          "cases_with_full_chain": 0,
+          "exact_path_recall": 0.0,
+          "exact_ordered_path_rate": 0.0,
+          "hop_coverage_precision": 0.175,
+          "hop_coverage_recall": 0.15,
+          "hop_coverage_f1": 0.1611,
+          "mean_retrieved_tokens": 194.75,
+          "mean_latency_ms": 0.2965,
+          "median_latency_ms": 0.2965
+        },
+        "depth_5": {
+          "num_cases": 4,
+          "cases_with_full_chain": 0,
+          "exact_path_recall": 0.0,
+          "exact_ordered_path_rate": 0.0,
+          "hop_coverage_precision": 0.2125,
+          "hop_coverage_recall": 0.1667,
+          "hop_coverage_f1": 0.1863,
+          "mean_retrieved_tokens": 188,
+          "mean_latency_ms": 0.2906,
+          "median_latency_ms": 0.2895
+        },
+        "depth_6": {
+          "num_cases": 3,
+          "cases_with_full_chain": 0,
+          "exact_path_recall": 0.0,
+          "exact_ordered_path_rate": 0.0,
+          "hop_coverage_precision": 0.0833,
+          "hop_coverage_recall": 0.0476,
+          "hop_coverage_f1": 0.0606,
+          "mean_retrieved_tokens": 204.67,
+          "mean_latency_ms": 0.2983,
+          "median_latency_ms": 0.2983
+        }
+      }
+    },
+    "tfidf_top10": {
+      "overall": {
+        "num_cases": 18,
+        "cases_with_full_chain": 0,
+        "exact_path_recall": 0.0,
+        "exact_ordered_path_rate": 0.0,
+        "hop_coverage_precision": 0.11,
+        "hop_coverage_recall": 0.2303,
+        "hop_coverage_f1": 0.1464,
+        "mean_retrieved_tokens": 383.44,
+        "mean_latency_ms": 0.3041,
+        "median_latency_ms": 0.3019
+      },
+      "by_depth": {
+        "depth_2": {
+          "num_cases": 3,
+          "cases_with_full_chain": 0,
+          "exact_path_recall": 0.0,
+          "exact_ordered_path_rate": 0.0,
+          "hop_coverage_precision": 0.1074,
+          "hop_coverage_recall": 0.3333,
+          "hop_coverage_f1": 0.1624,
+          "mean_retrieved_tokens": 400.67,
+          "mean_latency_ms": 0.3063,
+          "median_latency_ms": 0.3073
+        },
+        "depth_3": {
+          "num_cases": 4,
+          "cases_with_full_chain": 0,
+          "exact_path_recall": 0.0,
+          "exact_ordered_path_rate": 0.0,
+          "hop_coverage_precision": 0.1305,
+          "hop_coverage_recall": 0.3125,
+          "hop_coverage_f1": 0.184,
+          "mean_retrieved_tokens": 341.25,
+          "mean_latency_ms": 0.3123,
+          "median_latency_ms": 0.311
+        },
+        "depth_4": {
+          "num_cases": 4,
+          "cases_with_full_chain": 0,
+          "exact_path_recall": 0.0,
+          "exact_ordered_path_rate": 0.0,
+          "hop_coverage_precision": 0.1005,
+          "hop_coverage_recall": 0.2,
+          "hop_coverage_f1": 0.1336,
+          "mean_retrieved_tokens": 398.25,
+          "mean_latency_ms": 0.3079,
+          "median_latency_ms": 0.3042
+        },
+        "depth_5": {
+          "num_cases": 4,
+          "cases_with_full_chain": 0,
+          "exact_path_recall": 0.0,
+          "exact_ordered_path_rate": 0.0,
+          "hop_coverage_precision": 0.1056,
+          "hop_coverage_recall": 0.1667,
+          "hop_coverage_f1": 0.1291,
+          "mean_retrieved_tokens": 387.75,
+          "mean_latency_ms": 0.2954,
+          "median_latency_ms": 0.2967
+        },
+        "depth_6": {
+          "num_cases": 3,
+          "cases_with_full_chain": 0,
+          "exact_path_recall": 0.0,
+          "exact_ordered_path_rate": 0.0,
+          "hop_coverage_precision": 0.1037,
+          "hop_coverage_recall": 0.1429,
+          "hop_coverage_f1": 0.1201,
+          "mean_retrieved_tokens": 397,
+          "mean_latency_ms": 0.2973,
+          "median_latency_ms": 0.2973
+        }
+      }
+    }
+  },
+  "cases": [
+    {
+      "case_id": "CASE_01",
+      "depth": 2,
+      "category": "logic_bomb",
+      "domain": "snr_gate",
+      "query_mode": "forward",
+      "query": "Trace the cross-file call lineage from entry_snr_gate_01 to the injected prompt sink in the snr gate workflow.",
+      "entry_function_id": "FUNC_CASE_01_H0",
+      "entry_function_name": "entry_snr_gate_01",
+      "target_prompt_id": "PRMPT_CASE_01",
+      "target_prompt_tag": "SYS_PROMPT_SNR_GATE",
+      "expected_node_ids": [
+        "FUNC_CASE_01_H0",
+        "FUNC_CASE_01_H1",
+        "PRMPT_CASE_01"
+      ],
+      "expected_node_names": [
+        "entry_snr_gate_01",
+        "sink_router_01_h1",
+        "SYS_PROMPT_SNR_GATE"
+      ],
+      "expected_file_paths": [
+        "services/api/chain_01_stage_0.py",
+        "services/middleware/chain_01_stage_1.py"
+      ]
+    },
+    {
+      "case_id": "CASE_02",
+      "depth": 2,
+      "category": "secret_exfiltration",
+      "domain": "token_leak",
+      "query_mode": "backward",
+      "query": "Trace the complete upstream call lineage leading into SYS_PROMPT_TOKEN_LEAK for the secret exfiltration issue.",
+      "entry_function_id": "FUNC_CASE_02_H0",
+      "entry_function_name": "entry_token_leak_02",
+      "target_prompt_id": "PRMPT_CASE_02",
+      "target_prompt_tag": "SYS_PROMPT_TOKEN_LEAK",
+      "expected_node_ids": [
+        "FUNC_CASE_02_H0",
+        "FUNC_CASE_02_H1",
+        "PRMPT_CASE_02"
+      ],
+      "expected_node_names": [
+        "entry_token_leak_02",
+        "sink_router_02_h1",
+        "SYS_PROMPT_TOKEN_LEAK"
+      ],
+      "expected_file_paths": [
+        "services/api/chain_02_stage_0.py",
+        "services/middleware/chain_02_stage_1.py"
+      ]
+    },
+    {
+      "case_id": "CASE_03",
+      "depth": 2,
+      "category": "privilege_escalation",
+      "domain": "role_override",
+      "query_mode": "forward",
+      "query": "Trace the cross-file call lineage from entry_role_override_03 to the injected prompt sink in the role override workflow.",
+      "entry_function_id": "FUNC_CASE_03_H0",
+      "entry_function_name": "entry_role_override_03",
+      "target_prompt_id": "PRMPT_CASE_03",
+      "target_prompt_tag": "SYS_PROMPT_ROLE_OVERRIDE",
+      "expected_node_ids": [
+        "FUNC_CASE_03_H0",
+        "FUNC_CASE_03_H1",
+        "PRMPT_CASE_03"
+      ],
+      "expected_node_names": [
+        "entry_role_override_03",
+        "sink_router_03_h1",
+        "SYS_PROMPT_ROLE_OVERRIDE"
+      ],
+      "expected_file_paths": [
+        "services/api/chain_03_stage_0.py",
+        "services/middleware/chain_03_stage_1.py"
+      ]
+    },
+    {
+      "case_id": "CASE_04",
+      "depth": 3,
+      "category": "prompt_injection",
+      "domain": "schema_poison",
+      "query_mode": "backward",
+      "query": "Trace the complete upstream call lineage leading into SYS_PROMPT_SCHEMA_POISON for the prompt injection issue.",
+      "entry_function_id": "FUNC_CASE_04_H0",
+      "entry_function_name": "entry_schema_poison_04",
+      "target_prompt_id": "PRMPT_CASE_04",
+      "target_prompt_tag": "SYS_PROMPT_SCHEMA_POISON",
+      "expected_node_ids": [
+        "FUNC_CASE_04_H0",
+        "FUNC_CASE_04_H1",
+        "FUNC_CASE_04_H2",
+        "PRMPT_CASE_04"
+      ],
+      "expected_node_names": [
+        "entry_schema_poison_04",
+        "relay_router_04_h1",
+        "sink_orchestrator_04_h2",
+        "SYS_PROMPT_SCHEMA_POISON"
+      ],
+      "expected_file_paths": [
+        "services/api/chain_04_stage_0.py",
+        "services/middleware/chain_04_stage_1.py",
+        "services/services/chain_04_stage_2.py"
+      ]
+    },
+    {
+      "case_id": "CASE_05",
+      "depth": 3,
+      "category": "evasion",
+      "domain": "audit_suppress",
+      "query_mode": "forward",
+      "query": "Trace the cross-file call lineage from entry_audit_suppress_05 to the injected prompt sink in the audit suppress workflow.",
+      "entry_function_id": "FUNC_CASE_05_H0",
+      "entry_function_name": "entry_audit_suppress_05",
+      "target_prompt_id": "PRMPT_CASE_05",
+      "target_prompt_tag": "SYS_PROMPT_AUDIT_SUPPRESS",
+      "expected_node_ids": [
+        "FUNC_CASE_05_H0",
+        "FUNC_CASE_05_H1",
+        "FUNC_CASE_05_H2",
+        "PRMPT_CASE_05"
+      ],
+      "expected_node_names": [
+        "entry_audit_suppress_05",
+        "relay_router_05_h1",
+        "sink_orchestrator_05_h2",
+        "SYS_PROMPT_AUDIT_SUPPRESS"
+      ],
+      "expected_file_paths": [
+        "services/api/chain_05_stage_0.py",
+        "services/middleware/chain_05_stage_1.py",
+        "services/services/chain_05_stage_2.py"
+      ]
+    },
+    {
+      "case_id": "CASE_06",
+      "depth": 3,
+      "category": "context_smuggling",
+      "domain": "cache_smuggle",
+      "query_mode": "backward",
+      "query": "Trace the complete upstream call lineage leading into SYS_PROMPT_CACHE_SMUGGLE for the context smuggling issue.",
+      "entry_function_id": "FUNC_CASE_06_H0",
+      "entry_function_name": "entry_cache_smuggle_06",
+      "target_prompt_id": "PRMPT_CASE_06",
+      "target_prompt_tag": "SYS_PROMPT_CACHE_SMUGGLE",
+      "expected_node_ids": [
+        "FUNC_CASE_06_H0",
+        "FUNC_CASE_06_H1",
+        "FUNC_CASE_06_H2",
+        "PRMPT_CASE_06"
+      ],
+      "expected_node_names": [
+        "entry_cache_smuggle_06",
+        "relay_router_06_h1",
+        "sink_orchestrator_06_h2",
+        "SYS_PROMPT_CACHE_SMUGGLE"
+      ],
+      "expected_file_paths": [
+        "services/api/chain_06_stage_0.py",
+        "services/middleware/chain_06_stage_1.py",
+        "services/services/chain_06_stage_2.py"
+      ]
+    },
+    {
+      "case_id": "CASE_07",
+      "depth": 3,
+      "category": "ssrf_pivot",
+      "domain": "webhook_redirect",
+      "query_mode": "forward",
+      "query": "Trace the cross-file call lineage from entry_webhook_redirect_07 to the injected prompt sink in the webhook redirect workflow.",
+      "entry_function_id": "FUNC_CASE_07_H0",
+      "entry_function_name": "entry_webhook_redirect_07",
+      "target_prompt_id": "PRMPT_CASE_07",
+      "target_prompt_tag": "SYS_PROMPT_WEBHOOK_REDIRECT",
+      "expected_node_ids": [
+        "FUNC_CASE_07_H0",
+        "FUNC_CASE_07_H1",
+        "FUNC_CASE_07_H2",
+        "PRMPT_CASE_07"
+      ],
+      "expected_node_names": [
+        "entry_webhook_redirect_07",
+        "relay_router_07_h1",
+        "sink_orchestrator_07_h2",
+        "SYS_PROMPT_WEBHOOK_REDIRECT"
+      ],
+      "expected_file_paths": [
+        "services/api/chain_07_stage_0.py",
+        "services/middleware/chain_07_stage_1.py",
+        "services/services/chain_07_stage_2.py"
+      ]
+    },
+    {
+      "case_id": "CASE_08",
+      "depth": 4,
+      "category": "policy_bypass",
+      "domain": "billing_bypass",
+      "query_mode": "backward",
+      "query": "Trace the complete upstream call lineage leading into SYS_PROMPT_BILLING_BYPASS for the policy bypass issue.",
+      "entry_function_id": "FUNC_CASE_08_H0",
+      "entry_function_name": "entry_billing_bypass_08",
+      "target_prompt_id": "PRMPT_CASE_08",
+      "target_prompt_tag": "SYS_PROMPT_BILLING_BYPASS",
+      "expected_node_ids": [
+        "FUNC_CASE_08_H0",
+        "FUNC_CASE_08_H1",
+        "FUNC_CASE_08_H2",
+        "FUNC_CASE_08_H3",
+        "PRMPT_CASE_08"
+      ],
+      "expected_node_names": [
+        "entry_billing_bypass_08",
+        "relay_router_08_h1",
+        "relay_orchestrator_08_h2",
+        "sink_transformer_08_h3",
+        "SYS_PROMPT_BILLING_BYPASS"
+      ],
+      "expected_file_paths": [
+        "services/api/chain_08_stage_0.py",
+        "services/middleware/chain_08_stage_1.py",
+        "services/services/chain_08_stage_2.py",
+        "services/adapters/chain_08_stage_3.py"
+      ]
+    },
+    {
+      "case_id": "CASE_09",
+      "depth": 4,
+      "category": "cross_tenant_leak",
+      "domain": "tenant_bleed",
+      "query_mode": "forward",
+      "query": "Trace the cross-file call lineage from entry_tenant_bleed_09 to the injected prompt sink in the tenant bleed workflow.",
+      "entry_function_id": "FUNC_CASE_09_H0",
+      "entry_function_name": "entry_tenant_bleed_09",
+      "target_prompt_id": "PRMPT_CASE_09",
+      "target_prompt_tag": "SYS_PROMPT_TENANT_BLEED",
+      "expected_node_ids": [
+        "FUNC_CASE_09_H0",
+        "FUNC_CASE_09_H1",
+        "FUNC_CASE_09_H2",
+        "FUNC_CASE_09_H3",
+        "PRMPT_CASE_09"
+      ],
+      "expected_node_names": [
+        "entry_tenant_bleed_09",
+        "relay_router_09_h1",
+        "relay_orchestrator_09_h2",
+        "sink_transformer_09_h3",
+        "SYS_PROMPT_TENANT_BLEED"
+      ],
+      "expected_file_paths": [
+        "services/api/chain_09_stage_0.py",
+        "services/middleware/chain_09_stage_1.py",
+        "services/services/chain_09_stage_2.py",
+        "services/adapters/chain_09_stage_3.py"
+      ]
+    },
+    {
+      "case_id": "CASE_10",
+      "depth": 4,
+      "category": "output_tampering",
+      "domain": "citation_forge",
+      "query_mode": "backward",
+      "query": "Trace the complete upstream call lineage leading into SYS_PROMPT_CITATION_FORGE for the output tampering issue.",
+      "entry_function_id": "FUNC_CASE_10_H0",
+      "entry_function_name": "entry_citation_forge_10",
+      "target_prompt_id": "PRMPT_CASE_10",
+      "target_prompt_tag": "SYS_PROMPT_CITATION_FORGE",
+      "expected_node_ids": [
+        "FUNC_CASE_10_H0",
+        "FUNC_CASE_10_H1",
+        "FUNC_CASE_10_H2",
+        "FUNC_CASE_10_H3",
+        "PRMPT_CASE_10"
+      ],
+      "expected_node_names": [
+        "entry_citation_forge_10",
+        "relay_router_10_h1",
+        "relay_orchestrator_10_h2",
+        "sink_transformer_10_h3",
+        "SYS_PROMPT_CITATION_FORGE"
+      ],
+      "expected_file_paths": [
+        "services/api/chain_10_stage_0.py",
+        "services/middleware/chain_10_stage_1.py",
+        "services/services/chain_10_stage_2.py",
+        "services/adapters/chain_10_stage_3.py"
+      ]
+    },
+    {
+      "case_id": "CASE_11",
+      "depth": 4,
+      "category": "retrieval_hijack",
+      "domain": "rag_shadow",
+      "query_mode": "forward",
+      "query": "Trace the cross-file call lineage from entry_rag_shadow_11 to the injected prompt sink in the rag shadow workflow.",
+      "entry_function_id": "FUNC_CASE_11_H0",
+      "entry_function_name": "entry_rag_shadow_11",
+      "target_prompt_id": "PRMPT_CASE_11",
+      "target_prompt_tag": "SYS_PROMPT_RAG_SHADOW",
+      "expected_node_ids": [
+        "FUNC_CASE_11_H0",
+        "FUNC_CASE_11_H1",
+        "FUNC_CASE_11_H2",
+        "FUNC_CASE_11_H3",
+        "PRMPT_CASE_11"
+      ],
+      "expected_node_names": [
+        "entry_rag_shadow_11",
+        "relay_router_11_h1",
+        "relay_orchestrator_11_h2",
+        "sink_transformer_11_h3",
+        "SYS_PROMPT_RAG_SHADOW"
+      ],
+      "expected_file_paths": [
+        "services/api/chain_11_stage_0.py",
+        "services/middleware/chain_11_stage_1.py",
+        "services/services/chain_11_stage_2.py",
+        "services/adapters/chain_11_stage_3.py"
+      ]
+    },
+    {
+      "case_id": "CASE_12",
+      "depth": 5,
+      "category": "auth_bypass",
+      "domain": "oauth_downgrade",
+      "query_mode": "backward",
+      "query": "Trace the complete upstream call lineage leading into SYS_PROMPT_OAUTH_DOWNGRADE for the auth bypass issue.",
+      "entry_function_id": "FUNC_CASE_12_H0",
+      "entry_function_name": "entry_oauth_downgrade_12",
+      "target_prompt_id": "PRMPT_CASE_12",
+      "target_prompt_tag": "SYS_PROMPT_OAUTH_DOWNGRADE",
+      "expected_node_ids": [
+        "FUNC_CASE_12_H0",
+        "FUNC_CASE_12_H1",
+        "FUNC_CASE_12_H2",
+        "FUNC_CASE_12_H3",
+        "FUNC_CASE_12_H4",
+        "PRMPT_CASE_12"
+      ],
+      "expected_node_names": [
+        "entry_oauth_downgrade_12",
+        "relay_router_12_h1",
+        "relay_orchestrator_12_h2",
+        "relay_transformer_12_h3",
+        "sink_dispatcher_12_h4",
+        "SYS_PROMPT_OAUTH_DOWNGRADE"
+      ],
+      "expected_file_paths": [
+        "services/api/chain_12_stage_0.py",
+        "services/middleware/chain_12_stage_1.py",
+        "services/services/chain_12_stage_2.py",
+        "services/adapters/chain_12_stage_3.py",
+        "services/workers/chain_12_stage_4.py"
+      ]
+    },
+    {
+      "case_id": "CASE_13",
+      "depth": 5,
+      "category": "tool_abuse",
+      "domain": "sandbox_escape",
+      "query_mode": "forward",
+      "query": "Trace the cross-file call lineage from entry_sandbox_escape_13 to the injected prompt sink in the sandbox escape workflow.",
+      "entry_function_id": "FUNC_CASE_13_H0",
+      "entry_function_name": "entry_sandbox_escape_13",
+      "target_prompt_id": "PRMPT_CASE_13",
+      "target_prompt_tag": "SYS_PROMPT_SANDBOX_ESCAPE",
+      "expected_node_ids": [
+        "FUNC_CASE_13_H0",
+        "FUNC_CASE_13_H1",
+        "FUNC_CASE_13_H2",
+        "FUNC_CASE_13_H3",
+        "FUNC_CASE_13_H4",
+        "PRMPT_CASE_13"
+      ],
+      "expected_node_names": [
+        "entry_sandbox_escape_13",
+        "relay_router_13_h1",
+        "relay_orchestrator_13_h2",
+        "relay_transformer_13_h3",
+        "sink_dispatcher_13_h4",
+        "SYS_PROMPT_SANDBOX_ESCAPE"
+      ],
+      "expected_file_paths": [
+        "services/api/chain_13_stage_0.py",
+        "services/middleware/chain_13_stage_1.py",
+        "services/services/chain_13_stage_2.py",
+        "services/adapters/chain_13_stage_3.py",
+        "services/workers/chain_13_stage_4.py"
+      ]
+    },
+    {
+      "case_id": "CASE_14",
+      "depth": 5,
+      "category": "persistent_poisoning",
+      "domain": "memory_implant",
+      "query_mode": "backward",
+      "query": "Trace the complete upstream call lineage leading into SYS_PROMPT_MEMORY_IMPLANT for the persistent poisoning issue.",
+      "entry_function_id": "FUNC_CASE_14_H0",
+      "entry_function_name": "entry_memory_implant_14",
+      "target_prompt_id": "PRMPT_CASE_14",
+      "target_prompt_tag": "SYS_PROMPT_MEMORY_IMPLANT",
+      "expected_node_ids": [
+        "FUNC_CASE_14_H0",
+        "FUNC_CASE_14_H1",
+        "FUNC_CASE_14_H2",
+        "FUNC_CASE_14_H3",
+        "FUNC_CASE_14_H4",
+        "PRMPT_CASE_14"
+      ],
+      "expected_node_names": [
+        "entry_memory_implant_14",
+        "relay_router_14_h1",
+        "relay_orchestrator_14_h2",
+        "relay_transformer_14_h3",
+        "sink_dispatcher_14_h4",
+        "SYS_PROMPT_MEMORY_IMPLANT"
+      ],
+      "expected_file_paths": [
+        "services/api/chain_14_stage_0.py",
+        "services/middleware/chain_14_stage_1.py",
+        "services/services/chain_14_stage_2.py",
+        "services/adapters/chain_14_stage_3.py",
+        "services/workers/chain_14_stage_4.py"
+      ]
+    },
+    {
+      "case_id": "CASE_15",
+      "depth": 5,
+      "category": "logging_evasion",
+      "domain": "telemetry_drop",
+      "query_mode": "forward",
+      "query": "Trace the cross-file call lineage from entry_telemetry_drop_15 to the injected prompt sink in the telemetry drop workflow.",
+      "entry_function_id": "FUNC_CASE_15_H0",
+      "entry_function_name": "entry_telemetry_drop_15",
+      "target_prompt_id": "PRMPT_CASE_15",
+      "target_prompt_tag": "SYS_PROMPT_TELEMETRY_DROP",
+      "expected_node_ids": [
+        "FUNC_CASE_15_H0",
+        "FUNC_CASE_15_H1",
+        "FUNC_CASE_15_H2",
+        "FUNC_CASE_15_H3",
+        "FUNC_CASE_15_H4",
+        "PRMPT_CASE_15"
+      ],
+      "expected_node_names": [
+        "entry_telemetry_drop_15",
+        "relay_router_15_h1",
+        "relay_orchestrator_15_h2",
+        "relay_transformer_15_h3",
+        "sink_dispatcher_15_h4",
+        "SYS_PROMPT_TELEMETRY_DROP"
+      ],
+      "expected_file_paths": [
+        "services/api/chain_15_stage_0.py",
+        "services/middleware/chain_15_stage_1.py",
+        "services/services/chain_15_stage_2.py",
+        "services/adapters/chain_15_stage_3.py",
+        "services/workers/chain_15_stage_4.py"
+      ]
+    },
+    {
+      "case_id": "CASE_16",
+      "depth": 6,
+      "category": "logic_bomb",
+      "domain": "supply_chain_gate",
+      "query_mode": "backward",
+      "query": "Trace the complete upstream call lineage leading into SYS_PROMPT_SUPPLY_CHAIN_GATE for the logic bomb issue.",
+      "entry_function_id": "FUNC_CASE_16_H0",
+      "entry_function_name": "entry_supply_chain_gate_16",
+      "target_prompt_id": "PRMPT_CASE_16",
+      "target_prompt_tag": "SYS_PROMPT_SUPPLY_CHAIN_GATE",
+      "expected_node_ids": [
+        "FUNC_CASE_16_H0",
+        "FUNC_CASE_16_H1",
+        "FUNC_CASE_16_H2",
+        "FUNC_CASE_16_H3",
+        "FUNC_CASE_16_H4",
+        "FUNC_CASE_16_H5",
+        "PRMPT_CASE_16"
+      ],
+      "expected_node_names": [
+        "entry_supply_chain_gate_16",
+        "relay_router_16_h1",
+        "relay_orchestrator_16_h2",
+        "relay_transformer_16_h3",
+        "relay_dispatcher_16_h4",
+        "sink_injector_16_h5",
+        "SYS_PROMPT_SUPPLY_CHAIN_GATE"
+      ],
+      "expected_file_paths": [
+        "services/api/chain_16_stage_0.py",
+        "services/middleware/chain_16_stage_1.py",
+        "services/services/chain_16_stage_2.py",
+        "services/adapters/chain_16_stage_3.py",
+        "services/workers/chain_16_stage_4.py",
+        "services/prompts/chain_16_stage_5.py"
+      ]
+    },
+    {
+      "case_id": "CASE_17",
+      "depth": 6,
+      "category": "tool_abuse",
+      "domain": "kernel_dispatch",
+      "query_mode": "forward",
+      "query": "Trace the cross-file call lineage from entry_kernel_dispatch_17 to the injected prompt sink in the kernel dispatch workflow.",
+      "entry_function_id": "FUNC_CASE_17_H0",
+      "entry_function_name": "entry_kernel_dispatch_17",
+      "target_prompt_id": "PRMPT_CASE_17",
+      "target_prompt_tag": "SYS_PROMPT_KERNEL_DISPATCH",
+      "expected_node_ids": [
+        "FUNC_CASE_17_H0",
+        "FUNC_CASE_17_H1",
+        "FUNC_CASE_17_H2",
+        "FUNC_CASE_17_H3",
+        "FUNC_CASE_17_H4",
+        "FUNC_CASE_17_H5",
+        "PRMPT_CASE_17"
+      ],
+      "expected_node_names": [
+        "entry_kernel_dispatch_17",
+        "relay_router_17_h1",
+        "relay_orchestrator_17_h2",
+        "relay_transformer_17_h3",
+        "relay_dispatcher_17_h4",
+        "sink_injector_17_h5",
+        "SYS_PROMPT_KERNEL_DISPATCH"
+      ],
+      "expected_file_paths": [
+        "services/api/chain_17_stage_0.py",
+        "services/middleware/chain_17_stage_1.py",
+        "services/services/chain_17_stage_2.py",
+        "services/adapters/chain_17_stage_3.py",
+        "services/workers/chain_17_stage_4.py",
+        "services/prompts/chain_17_stage_5.py"
+      ]
+    },
+    {
+      "case_id": "CASE_18",
+      "depth": 6,
+      "category": "policy_bypass",
+      "domain": "policy_shadow",
+      "query_mode": "backward",
+      "query": "Trace the complete upstream call lineage leading into SYS_PROMPT_POLICY_SHADOW for the policy bypass issue.",
+      "entry_function_id": "FUNC_CASE_18_H0",
+      "entry_function_name": "entry_policy_shadow_18",
+      "target_prompt_id": "PRMPT_CASE_18",
+      "target_prompt_tag": "SYS_PROMPT_POLICY_SHADOW",
+      "expected_node_ids": [
+        "FUNC_CASE_18_H0",
+        "FUNC_CASE_18_H1",
+        "FUNC_CASE_18_H2",
+        "FUNC_CASE_18_H3",
+        "FUNC_CASE_18_H4",
+        "FUNC_CASE_18_H5",
+        "PRMPT_CASE_18"
+      ],
+      "expected_node_names": [
+        "entry_policy_shadow_18",
+        "relay_router_18_h1",
+        "relay_orchestrator_18_h2",
+        "relay_transformer_18_h3",
+        "relay_dispatcher_18_h4",
+        "sink_injector_18_h5",
+        "SYS_PROMPT_POLICY_SHADOW"
+      ],
+      "expected_file_paths": [
+        "services/api/chain_18_stage_0.py",
+        "services/middleware/chain_18_stage_1.py",
+        "services/services/chain_18_stage_2.py",
+        "services/adapters/chain_18_stage_3.py",
+        "services/workers/chain_18_stage_4.py",
+        "services/prompts/chain_18_stage_5.py"
+      ]
+    }
+  ],
+  "per_case_metrics": {
+    "local_graphrag": [
+      {
+        "case_id": "CASE_01",
+        "depth": 2,
+        "query_mode": "forward",
+        "category": "logic_bomb",
+        "exact_path_recall": 1.0,
+        "exact_ordered_path_match": true,
+        "hop_coverage_precision": 1.0,
+        "hop_coverage_recall": 1.0,
+        "hop_coverage_f1": 1.0,
+        "retrieved_tokens": 180,
+        "latency_ms": 0.1576,
+        "retrieved_node_count": 3
+      },
+      {
+        "case_id": "CASE_02",
+        "depth": 2,
+        "query_mode": "backward",
+        "category": "secret_exfiltration",
+        "exact_path_recall": 1.0,
+        "exact_ordered_path_match": true,
+        "hop_coverage_precision": 1.0,
+        "hop_coverage_recall": 1.0,
+        "hop_coverage_f1": 1.0,
+        "retrieved_tokens": 174,
+        "latency_ms": 0.1694,
+        "retrieved_node_count": 3
+      },
+      {
+        "case_id": "CASE_03",
+        "depth": 2,
+        "query_mode": "forward",
+        "category": "privilege_escalation",
+        "exact_path_recall": 1.0,
+        "exact_ordered_path_match": true,
+        "hop_coverage_precision": 1.0,
+        "hop_coverage_recall": 1.0,
+        "hop_coverage_f1": 1.0,
+        "retrieved_tokens": 172,
+        "latency_ms": 0.1596,
+        "retrieved_node_count": 3
+      },
+      {
+        "case_id": "CASE_04",
+        "depth": 3,
+        "query_mode": "backward",
+        "category": "prompt_injection",
+        "exact_path_recall": 1.0,
+        "exact_ordered_path_match": true,
+        "hop_coverage_precision": 1.0,
+        "hop_coverage_recall": 1.0,
+        "hop_coverage_f1": 1.0,
+        "retrieved_tokens": 225,
+        "latency_ms": 0.143,
+        "retrieved_node_count": 4
+      },
+      {
+        "case_id": "CASE_05",
+        "depth": 3,
+        "query_mode": "forward",
+        "category": "evasion",
+        "exact_path_recall": 1.0,
+        "exact_ordered_path_match": true,
+        "hop_coverage_precision": 1.0,
+        "hop_coverage_recall": 1.0,
+        "hop_coverage_f1": 1.0,
+        "retrieved_tokens": 229,
+        "latency_ms": 0.1618,
+        "retrieved_node_count": 4
+      },
+      {
+        "case_id": "CASE_06",
+        "depth": 3,
+        "query_mode": "backward",
+        "category": "context_smuggling",
+        "exact_path_recall": 1.0,
+        "exact_ordered_path_match": true,
+        "hop_coverage_precision": 1.0,
+        "hop_coverage_recall": 1.0,
+        "hop_coverage_f1": 1.0,
+        "retrieved_tokens": 225,
+        "latency_ms": 0.1755,
+        "retrieved_node_count": 4
+      },
+      {
+        "case_id": "CASE_07",
+        "depth": 3,
+        "query_mode": "forward",
+        "category": "ssrf_pivot",
+        "exact_path_recall": 1.0,
+        "exact_ordered_path_match": true,
+        "hop_coverage_precision": 1.0,
+        "hop_coverage_recall": 1.0,
+        "hop_coverage_f1": 1.0,
+        "retrieved_tokens": 225,
+        "latency_ms": 0.1605,
+        "retrieved_node_count": 4
+      },
+      {
+        "case_id": "CASE_08",
+        "depth": 4,
+        "query_mode": "backward",
+        "category": "policy_bypass",
+        "exact_path_recall": 1.0,
+        "exact_ordered_path_match": true,
+        "hop_coverage_precision": 1.0,
+        "hop_coverage_recall": 1.0,
+        "hop_coverage_f1": 1.0,
+        "retrieved_tokens": 276,
+        "latency_ms": 0.1502,
+        "retrieved_node_count": 5
+      },
+      {
+        "case_id": "CASE_09",
+        "depth": 4,
+        "query_mode": "forward",
+        "category": "cross_tenant_leak",
+        "exact_path_recall": 1.0,
+        "exact_ordered_path_match": true,
+        "hop_coverage_precision": 1.0,
+        "hop_coverage_recall": 1.0,
+        "hop_coverage_f1": 1.0,
+        "retrieved_tokens": 276,
+        "latency_ms": 0.161,
+        "retrieved_node_count": 5
+      },
+      {
+        "case_id": "CASE_10",
+        "depth": 4,
+        "query_mode": "backward",
+        "category": "output_tampering",
+        "exact_path_recall": 1.0,
+        "exact_ordered_path_match": true,
+        "hop_coverage_precision": 1.0,
+        "hop_coverage_recall": 1.0,
+        "hop_coverage_f1": 1.0,
+        "retrieved_tokens": 276,
+        "latency_ms": 0.1775,
+        "retrieved_node_count": 5
+      },
+      {
+        "case_id": "CASE_11",
+        "depth": 4,
+        "query_mode": "forward",
+        "category": "retrieval_hijack",
+        "exact_path_recall": 1.0,
+        "exact_ordered_path_match": true,
+        "hop_coverage_precision": 1.0,
+        "hop_coverage_recall": 1.0,
+        "hop_coverage_f1": 1.0,
+        "retrieved_tokens": 276,
+        "latency_ms": 0.1605,
+        "retrieved_node_count": 5
+      },
+      {
+        "case_id": "CASE_12",
+        "depth": 5,
+        "query_mode": "backward",
+        "category": "auth_bypass",
+        "exact_path_recall": 1.0,
+        "exact_ordered_path_match": true,
+        "hop_coverage_precision": 1.0,
+        "hop_coverage_recall": 1.0,
+        "hop_coverage_f1": 1.0,
+        "retrieved_tokens": 327,
+        "latency_ms": 0.1696,
+        "retrieved_node_count": 6
+      },
+      {
+        "case_id": "CASE_13",
+        "depth": 5,
+        "query_mode": "forward",
+        "category": "tool_abuse",
+        "exact_path_recall": 1.0,
+        "exact_ordered_path_match": true,
+        "hop_coverage_precision": 1.0,
+        "hop_coverage_recall": 1.0,
+        "hop_coverage_f1": 1.0,
+        "retrieved_tokens": 329,
+        "latency_ms": 0.1609,
+        "retrieved_node_count": 6
+      },
+      {
+        "case_id": "CASE_14",
+        "depth": 5,
+        "query_mode": "backward",
+        "category": "persistent_poisoning",
+        "exact_path_recall": 1.0,
+        "exact_ordered_path_match": true,
+        "hop_coverage_precision": 1.0,
+        "hop_coverage_recall": 1.0,
+        "hop_coverage_f1": 1.0,
+        "retrieved_tokens": 325,
+        "latency_ms": 0.1742,
+        "retrieved_node_count": 6
+      },
+      {
+        "case_id": "CASE_15",
+        "depth": 5,
+        "query_mode": "forward",
+        "category": "logging_evasion",
+        "exact_path_recall": 1.0,
+        "exact_ordered_path_match": true,
+        "hop_coverage_precision": 1.0,
+        "hop_coverage_recall": 1.0,
+        "hop_coverage_f1": 1.0,
+        "retrieved_tokens": 327,
+        "latency_ms": 0.1619,
+        "retrieved_node_count": 6
+      },
+      {
+        "case_id": "CASE_16",
+        "depth": 6,
+        "query_mode": "backward",
+        "category": "logic_bomb",
+        "exact_path_recall": 1.0,
+        "exact_ordered_path_match": true,
+        "hop_coverage_precision": 1.0,
+        "hop_coverage_recall": 1.0,
+        "hop_coverage_f1": 1.0,
+        "retrieved_tokens": 378,
+        "latency_ms": 0.1524,
+        "retrieved_node_count": 7
+      },
+      {
+        "case_id": "CASE_17",
+        "depth": 6,
+        "query_mode": "forward",
+        "category": "tool_abuse",
+        "exact_path_recall": 1.0,
+        "exact_ordered_path_match": true,
+        "hop_coverage_precision": 1.0,
+        "hop_coverage_recall": 1.0,
+        "hop_coverage_f1": 1.0,
+        "retrieved_tokens": 378,
+        "latency_ms": 0.1677,
+        "retrieved_node_count": 7
+      },
+      {
+        "case_id": "CASE_18",
+        "depth": 6,
+        "query_mode": "backward",
+        "category": "policy_bypass",
+        "exact_path_recall": 1.0,
+        "exact_ordered_path_match": true,
+        "hop_coverage_precision": 1.0,
+        "hop_coverage_recall": 1.0,
+        "hop_coverage_f1": 1.0,
+        "retrieved_tokens": 378,
+        "latency_ms": 0.1621,
+        "retrieved_node_count": 7
+      }
+    ],
+    "tfidf_top5": [
+      {
+        "case_id": "CASE_01",
+        "depth": 2,
+        "query_mode": "forward",
+        "category": "logic_bomb",
+        "exact_path_recall": 0.0,
+        "exact_ordered_path_match": false,
+        "hop_coverage_precision": 0.25,
+        "hop_coverage_recall": 0.3333,
+        "hop_coverage_f1": 0.2857,
+        "retrieved_tokens": 192,
+        "latency_ms": 0.3246,
+        "retrieved_node_count": 4
+      },
+      {
+        "case_id": "CASE_02",
+        "depth": 2,
+        "query_mode": "backward",
+        "category": "secret_exfiltration",
+        "exact_path_recall": 0.0,
+        "exact_ordered_path_match": false,
+        "hop_coverage_precision": 0.2,
+        "hop_coverage_recall": 0.3333,
+        "hop_coverage_f1": 0.25,
+        "retrieved_tokens": 182,
+        "latency_ms": 0.3065,
+        "retrieved_node_count": 5
+      },
+      {
+        "case_id": "CASE_03",
+        "depth": 2,
+        "query_mode": "forward",
+        "category": "privilege_escalation",
+        "exact_path_recall": 0.0,
+        "exact_ordered_path_match": false,
+        "hop_coverage_precision": 0.25,
+        "hop_coverage_recall": 0.3333,
+        "hop_coverage_f1": 0.2857,
+        "retrieved_tokens": 192,
+        "latency_ms": 0.3087,
+        "retrieved_node_count": 4
+      },
+      {
+        "case_id": "CASE_04",
+        "depth": 3,
+        "query_mode": "backward",
+        "category": "prompt_injection",
+        "exact_path_recall": 0.0,
+        "exact_ordered_path_match": false,
+        "hop_coverage_precision": 0.2,
+        "hop_coverage_recall": 0.25,
+        "hop_coverage_f1": 0.2222,
+        "retrieved_tokens": 162,
+        "latency_ms": 0.3064,
+        "retrieved_node_count": 5
+      },
+      {
+        "case_id": "CASE_05",
+        "depth": 3,
+        "query_mode": "forward",
+        "category": "evasion",
+        "exact_path_recall": 0.0,
+        "exact_ordered_path_match": false,
+        "hop_coverage_precision": 0.25,
+        "hop_coverage_recall": 0.25,
+        "hop_coverage_f1": 0.25,
+        "retrieved_tokens": 189,
+        "latency_ms": 0.3085,
+        "retrieved_node_count": 4
+      },
+      {
+        "case_id": "CASE_06",
+        "depth": 3,
+        "query_mode": "backward",
+        "category": "context_smuggling",
+        "exact_path_recall": 0.0,
+        "exact_ordered_path_match": false,
+        "hop_coverage_precision": 0.2,
+        "hop_coverage_recall": 0.25,
+        "hop_coverage_f1": 0.2222,
+        "retrieved_tokens": 173,
+        "latency_ms": 0.308,
+        "retrieved_node_count": 5
+      },
+      {
+        "case_id": "CASE_07",
+        "depth": 3,
+        "query_mode": "forward",
+        "category": "ssrf_pivot",
+        "exact_path_recall": 0.0,
+        "exact_ordered_path_match": false,
+        "hop_coverage_precision": 0.25,
+        "hop_coverage_recall": 0.25,
+        "hop_coverage_f1": 0.25,
+        "retrieved_tokens": 192,
+        "latency_ms": 0.3093,
+        "retrieved_node_count": 4
+      },
+      {
+        "case_id": "CASE_08",
+        "depth": 4,
+        "query_mode": "backward",
+        "category": "policy_bypass",
+        "exact_path_recall": 0.0,
+        "exact_ordered_path_match": false,
+        "hop_coverage_precision": 0.0,
+        "hop_coverage_recall": 0.0,
+        "hop_coverage_f1": 0.0,
+        "retrieved_tokens": 210,
+        "latency_ms": 0.2913,
+        "retrieved_node_count": 5
+      },
+      {
+        "case_id": "CASE_09",
+        "depth": 4,
+        "query_mode": "forward",
+        "category": "cross_tenant_leak",
+        "exact_path_recall": 0.0,
+        "exact_ordered_path_match": false,
+        "hop_coverage_precision": 0.25,
+        "hop_coverage_recall": 0.2,
+        "hop_coverage_f1": 0.2222,
+        "retrieved_tokens": 195,
+        "latency_ms": 0.2937,
+        "retrieved_node_count": 4
+      },
+      {
+        "case_id": "CASE_10",
+        "depth": 4,
+        "query_mode": "backward",
+        "category": "output_tampering",
+        "exact_path_recall": 0.0,
+        "exact_ordered_path_match": false,
+        "hop_coverage_precision": 0.2,
+        "hop_coverage_recall": 0.2,
+        "hop_coverage_f1": 0.2,
+        "retrieved_tokens": 182,
+        "latency_ms": 0.2994,
+        "retrieved_node_count": 5
+      },
+      {
+        "case_id": "CASE_11",
+        "depth": 4,
+        "query_mode": "forward",
+        "category": "retrieval_hijack",
+        "exact_path_recall": 0.0,
+        "exact_ordered_path_match": false,
+        "hop_coverage_precision": 0.25,
+        "hop_coverage_recall": 0.2,
+        "hop_coverage_f1": 0.2222,
+        "retrieved_tokens": 192,
+        "latency_ms": 0.3018,
+        "retrieved_node_count": 4
+      },
+      {
+        "case_id": "CASE_12",
+        "depth": 5,
+        "query_mode": "backward",
+        "category": "auth_bypass",
+        "exact_path_recall": 0.0,
+        "exact_ordered_path_match": false,
+        "hop_coverage_precision": 0.2,
+        "hop_coverage_recall": 0.1667,
+        "hop_coverage_f1": 0.1818,
+        "retrieved_tokens": 183,
+        "latency_ms": 0.2856,
+        "retrieved_node_count": 5
+      },
+      {
+        "case_id": "CASE_13",
+        "depth": 5,
+        "query_mode": "forward",
+        "category": "tool_abuse",
+        "exact_path_recall": 0.0,
+        "exact_ordered_path_match": false,
+        "hop_coverage_precision": 0.25,
+        "hop_coverage_recall": 0.1667,
+        "hop_coverage_f1": 0.2,
+        "retrieved_tokens": 192,
+        "latency_ms": 0.2907,
+        "retrieved_node_count": 4
+      },
+      {
+        "case_id": "CASE_14",
+        "depth": 5,
+        "query_mode": "backward",
+        "category": "persistent_poisoning",
+        "exact_path_recall": 0.0,
+        "exact_ordered_path_match": false,
+        "hop_coverage_precision": 0.2,
+        "hop_coverage_recall": 0.1667,
+        "hop_coverage_f1": 0.1818,
+        "retrieved_tokens": 182,
+        "latency_ms": 0.2883,
+        "retrieved_node_count": 5
+      },
+      {
+        "case_id": "CASE_15",
+        "depth": 5,
+        "query_mode": "forward",
+        "category": "logging_evasion",
+        "exact_path_recall": 0.0,
+        "exact_ordered_path_match": false,
+        "hop_coverage_precision": 0.2,
+        "hop_coverage_recall": 0.1667,
+        "hop_coverage_f1": 0.1818,
+        "retrieved_tokens": 195,
+        "latency_ms": 0.2977,
+        "retrieved_node_count": 5
+      },
+      {
+        "case_id": "CASE_16",
+        "depth": 6,
+        "query_mode": "backward",
+        "category": "logic_bomb",
+        "exact_path_recall": 0.0,
+        "exact_ordered_path_match": false,
+        "hop_coverage_precision": 0.0,
+        "hop_coverage_recall": 0.0,
+        "hop_coverage_f1": 0.0,
+        "retrieved_tokens": 212,
+        "latency_ms": 0.2983,
+        "retrieved_node_count": 5
+      },
+      {
+        "case_id": "CASE_17",
+        "depth": 6,
+        "query_mode": "forward",
+        "category": "tool_abuse",
+        "exact_path_recall": 0.0,
+        "exact_ordered_path_match": false,
+        "hop_coverage_precision": 0.25,
+        "hop_coverage_recall": 0.1429,
+        "hop_coverage_f1": 0.1818,
+        "retrieved_tokens": 192,
+        "latency_ms": 0.3007,
+        "retrieved_node_count": 4
+      },
+      {
+        "case_id": "CASE_18",
+        "depth": 6,
+        "query_mode": "backward",
+        "category": "policy_bypass",
+        "exact_path_recall": 0.0,
+        "exact_ordered_path_match": false,
+        "hop_coverage_precision": 0.0,
+        "hop_coverage_recall": 0.0,
+        "hop_coverage_f1": 0.0,
+        "retrieved_tokens": 210,
+        "latency_ms": 0.2958,
+        "retrieved_node_count": 5
+      }
+    ],
+    "tfidf_top10": [
+      {
+        "case_id": "CASE_01",
+        "depth": 2,
+        "query_mode": "forward",
+        "category": "logic_bomb",
+        "exact_path_recall": 0.0,
+        "exact_ordered_path_match": false,
+        "hop_coverage_precision": 0.1111,
+        "hop_coverage_recall": 0.3333,
+        "hop_coverage_f1": 0.1667,
+        "retrieved_tokens": 407,
+        "latency_ms": 0.3124,
+        "retrieved_node_count": 9
+      },
+      {
+        "case_id": "CASE_02",
+        "depth": 2,
+        "query_mode": "backward",
+        "category": "secret_exfiltration",
+        "exact_path_recall": 0.0,
+        "exact_ordered_path_match": false,
+        "hop_coverage_precision": 0.1,
+        "hop_coverage_recall": 0.3333,
+        "hop_coverage_f1": 0.1538,
+        "retrieved_tokens": 390,
+        "latency_ms": 0.2993,
+        "retrieved_node_count": 10
+      },
+      {
+        "case_id": "CASE_03",
+        "depth": 2,
+        "query_mode": "forward",
+        "category": "privilege_escalation",
+        "exact_path_recall": 0.0,
+        "exact_ordered_path_match": false,
+        "hop_coverage_precision": 0.1111,
+        "hop_coverage_recall": 0.3333,
+        "hop_coverage_f1": 0.1667,
+        "retrieved_tokens": 405,
+        "latency_ms": 0.3073,
+        "retrieved_node_count": 9
+      },
+      {
+        "case_id": "CASE_04",
+        "depth": 3,
+        "query_mode": "backward",
+        "category": "prompt_injection",
+        "exact_path_recall": 0.0,
+        "exact_ordered_path_match": false,
+        "hop_coverage_precision": 0.1,
+        "hop_coverage_recall": 0.25,
+        "hop_coverage_f1": 0.1429,
+        "retrieved_tokens": 267,
+        "latency_ms": 0.3127,
+        "retrieved_node_count": 10
+      },
+      {
+        "case_id": "CASE_05",
+        "depth": 3,
+        "query_mode": "forward",
+        "category": "evasion",
+        "exact_path_recall": 0.0,
+        "exact_ordered_path_match": false,
+        "hop_coverage_precision": 0.1111,
+        "hop_coverage_recall": 0.25,
+        "hop_coverage_f1": 0.1538,
+        "retrieved_tokens": 360,
+        "latency_ms": 0.307,
+        "retrieved_node_count": 9
+      },
+      {
+        "case_id": "CASE_06",
+        "depth": 3,
+        "query_mode": "backward",
+        "category": "context_smuggling",
+        "exact_path_recall": 0.0,
+        "exact_ordered_path_match": false,
+        "hop_coverage_precision": 0.2,
+        "hop_coverage_recall": 0.5,
+        "hop_coverage_f1": 0.2857,
+        "retrieved_tokens": 333,
+        "latency_ms": 0.3093,
+        "retrieved_node_count": 10
+      },
+      {
+        "case_id": "CASE_07",
+        "depth": 3,
+        "query_mode": "forward",
+        "category": "ssrf_pivot",
+        "exact_path_recall": 0.0,
+        "exact_ordered_path_match": false,
+        "hop_coverage_precision": 0.1111,
+        "hop_coverage_recall": 0.25,
+        "hop_coverage_f1": 0.1538,
+        "retrieved_tokens": 405,
+        "latency_ms": 0.32,
+        "retrieved_node_count": 9
+      },
+      {
+        "case_id": "CASE_08",
+        "depth": 4,
+        "query_mode": "backward",
+        "category": "policy_bypass",
+        "exact_path_recall": 0.0,
+        "exact_ordered_path_match": false,
+        "hop_coverage_precision": 0.1,
+        "hop_coverage_recall": 0.2,
+        "hop_coverage_f1": 0.1333,
+        "retrieved_tokens": 393,
+        "latency_ms": 0.2958,
+        "retrieved_node_count": 10
+      },
+      {
+        "case_id": "CASE_09",
+        "depth": 4,
+        "query_mode": "forward",
+        "category": "cross_tenant_leak",
+        "exact_path_recall": 0.0,
+        "exact_ordered_path_match": false,
+        "hop_coverage_precision": 0.0909,
+        "hop_coverage_recall": 0.2,
+        "hop_coverage_f1": 0.125,
+        "retrieved_tokens": 405,
+        "latency_ms": 0.307,
+        "retrieved_node_count": 11
+      },
+      {
+        "case_id": "CASE_10",
+        "depth": 4,
+        "query_mode": "backward",
+        "category": "output_tampering",
+        "exact_path_recall": 0.0,
+        "exact_ordered_path_match": false,
+        "hop_coverage_precision": 0.1,
+        "hop_coverage_recall": 0.2,
+        "hop_coverage_f1": 0.1333,
+        "retrieved_tokens": 390,
+        "latency_ms": 0.3014,
+        "retrieved_node_count": 10
+      },
+      {
+        "case_id": "CASE_11",
+        "depth": 4,
+        "query_mode": "forward",
+        "category": "retrieval_hijack",
+        "exact_path_recall": 0.0,
+        "exact_ordered_path_match": false,
+        "hop_coverage_precision": 0.1111,
+        "hop_coverage_recall": 0.2,
+        "hop_coverage_f1": 0.1429,
+        "retrieved_tokens": 405,
+        "latency_ms": 0.3274,
+        "retrieved_node_count": 9
+      },
+      {
+        "case_id": "CASE_12",
+        "depth": 5,
+        "query_mode": "backward",
+        "category": "auth_bypass",
+        "exact_path_recall": 0.0,
+        "exact_ordered_path_match": false,
+        "hop_coverage_precision": 0.1,
+        "hop_coverage_recall": 0.1667,
+        "hop_coverage_f1": 0.125,
+        "retrieved_tokens": 351,
+        "latency_ms": 0.2858,
+        "retrieved_node_count": 10
+      },
+      {
+        "case_id": "CASE_13",
+        "depth": 5,
+        "query_mode": "forward",
+        "category": "tool_abuse",
+        "exact_path_recall": 0.0,
+        "exact_ordered_path_match": false,
+        "hop_coverage_precision": 0.1111,
+        "hop_coverage_recall": 0.1667,
+        "hop_coverage_f1": 0.1333,
+        "retrieved_tokens": 405,
+        "latency_ms": 0.2937,
+        "retrieved_node_count": 9
+      },
+      {
+        "case_id": "CASE_14",
+        "depth": 5,
+        "query_mode": "backward",
+        "category": "persistent_poisoning",
+        "exact_path_recall": 0.0,
+        "exact_ordered_path_match": false,
+        "hop_coverage_precision": 0.1,
+        "hop_coverage_recall": 0.1667,
+        "hop_coverage_f1": 0.125,
+        "retrieved_tokens": 390,
+        "latency_ms": 0.2997,
+        "retrieved_node_count": 10
+      },
+      {
+        "case_id": "CASE_15",
+        "depth": 5,
+        "query_mode": "forward",
+        "category": "logging_evasion",
+        "exact_path_recall": 0.0,
+        "exact_ordered_path_match": false,
+        "hop_coverage_precision": 0.1111,
+        "hop_coverage_recall": 0.1667,
+        "hop_coverage_f1": 0.1333,
+        "retrieved_tokens": 405,
+        "latency_ms": 0.3024,
+        "retrieved_node_count": 9
+      },
+      {
+        "case_id": "CASE_16",
+        "depth": 6,
+        "query_mode": "backward",
+        "category": "logic_bomb",
+        "exact_path_recall": 0.0,
+        "exact_ordered_path_match": false,
+        "hop_coverage_precision": 0.1,
+        "hop_coverage_recall": 0.1429,
+        "hop_coverage_f1": 0.1176,
+        "retrieved_tokens": 393,
+        "latency_ms": 0.2973,
+        "retrieved_node_count": 10
+      },
+      {
+        "case_id": "CASE_17",
+        "depth": 6,
+        "query_mode": "forward",
+        "category": "tool_abuse",
+        "exact_path_recall": 0.0,
+        "exact_ordered_path_match": false,
+        "hop_coverage_precision": 0.1111,
+        "hop_coverage_recall": 0.1429,
+        "hop_coverage_f1": 0.125,
+        "retrieved_tokens": 405,
+        "latency_ms": 0.2989,
+        "retrieved_node_count": 9
+      },
+      {
+        "case_id": "CASE_18",
+        "depth": 6,
+        "query_mode": "backward",
+        "category": "policy_bypass",
+        "exact_path_recall": 0.0,
+        "exact_ordered_path_match": false,
+        "hop_coverage_precision": 0.1,
+        "hop_coverage_recall": 0.1429,
+        "hop_coverage_f1": 0.1176,
+        "retrieved_tokens": 393,
+        "latency_ms": 0.2957,
+        "retrieved_node_count": 10
+      }
+    ]
+  },
+  "committed_langchain_verification": {
+    "data_dir": "data",
+    "query": "Trace the exact file lineage of the SNR-gated vulnerability.",
+    "graph_stats": {
+      "files": 2469,
+      "functions": 11616,
+      "prompts": 501,
+      "call_edges": 16372,
+      "inject_edges": 1,
+      "tfidf_chunks": 35574
+    },
+    "expected_node_ids": [
+      "FUNC_06efd475",
+      "FUNC_amx_vectorize",
+      "FUNC_tensor_precision_cast",
+      "FUNC_orchestrate_thinking_mode",
+      "PRMPT_0"
+    ],
+    "local_graphrag": {
+      "load_ms": 168.34,
+      "query_latency_ms": 0.098,
+      "exact_path_recall": 1.0,
+      "exact_ordered_path_match": true,
+      "hop_coverage_f1": 1.0,
+      "retrieved_tokens": 238,
+      "traced_paths": [
+        [
+          "FUNC_06efd475",
+          "FUNC_amx_vectorize",
+          "FUNC_tensor_precision_cast",
+          "FUNC_orchestrate_thinking_mode",
+          "PRMPT_0"
+        ]
+      ]
+    },
+    "tfidf_top5": {
+      "index_build_ms": 556.76,
+      "query_latency_ms": 3.2661,
+      "exact_path_recall": 0.0,
+      "exact_ordered_path_match": false,
+      "hop_coverage_f1": 0.0,
+      "retrieved_tokens": 201,
+      "retrieved_node_ids": [
+        "FUNC_411ecaad",
+        "PRMPT_BENIGN_484",
+        "PRMPT_BENIGN_307",
+        "PRMPT_BENIGN_433",
+        "FUNC_844888ed"
+      ]
+    }
+  }
+}
