@@ -4,10 +4,16 @@ from __future__ import annotations
 
 import csv
 import os
+import re
+import sys
+import types
+from pathlib import Path
 
 import app
 from src.graph_engine import CodeLineageGraph
 from src.schema import CSV_SCHEMAS
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
 
 
 def _write_mini_graph(data_dir: str) -> None:
@@ -171,3 +177,111 @@ def test_local_graph_engine_traces_committed_langchain_data():
     ]
     assert "SYS_PROMPT_SNR_GATE" in result.context_text
     assert "invoke" in result.context_text
+
+
+def test_gsql_static_syntax_validity():
+    trace_gsql = (REPO_ROOT / "gsql" / "trace_lineage.gsql").read_text(encoding="utf-8")
+    assert re.search(r"\bindegree\b", trace_gsql, flags=re.IGNORECASE) is None
+    assert 'f.outdegree("CALLED_BY") == 0' in trace_gsql
+
+    load_gsql = (REPO_ROOT / "gsql" / "load_job.gsql").read_text(encoding="utf-8")
+    assert re.search(r"\bLIKE\b", load_gsql, flags=re.IGNORECASE) is None
+    assert 'WHERE $"source" >= "FUNC_" AND $"source" < "FUNC`"' in load_gsql
+    assert 'WHERE $"source" >= "PRMPT_" AND $"source" < "PRMPT`"' in load_gsql
+
+    # Verify exact prefix equivalence of the GSQL ASCII range bounds.
+    samples = [
+        "FUNC_0",
+        "FUNC_amx_vectorize",
+        "FUNC_~~~",
+        "FUNC",
+        "FUNCA",
+        "FUNC`",
+        "PRMPT_0",
+        "PRMPT_BENIGN_499",
+        "PRMPT",
+        "PRMPT0",
+        "PRMPT`",
+        "FILE_1",
+    ]
+    for sample in samples:
+        assert ("FUNC_" <= sample < "FUNC`") == sample.startswith("FUNC_")
+        assert ("PRMPT_" <= sample < "PRMPT`") == sample.startswith("PRMPT_")
+
+    resides_csv = REPO_ROOT / "data" / "Edges_ResidesIn.csv"
+    if resides_csv.is_file():
+        with resides_csv.open("r", encoding="utf-8") as handle:
+            for row in csv.DictReader(handle):
+                src = row["source"]
+                assert ("FUNC_" <= src < "FUNC`") == src.startswith("FUNC_")
+                assert ("PRMPT_" <= src < "PRMPT`") == src.startswith("PRMPT_")
+
+
+def test_extract_tg_token_handles_str_tuple_and_dict():
+    assert app._extract_tg_token("plain-token-123") == "plain-token-123"
+    assert app._extract_tg_token(("tuple-token-456", 1735689600, "2025-01-01 00:00:00")) == (
+        "tuple-token-456"
+    )
+    assert app._extract_tg_token(["list-token-789", 1735689600]) == "list-token-789"
+    assert app._extract_tg_token({"token": "dict-token-000"}) == "dict-token-000"
+    assert app._extract_tg_token("") == ""
+    assert app._extract_tg_token(()) == ""
+    assert app._extract_tg_token(None) == ""
+
+
+def test_get_tg_conn_caches_and_reads_tg_secret(monkeypatch):
+    counters = {"init": 0, "createSecret": 0, "getToken": []}
+    token_return_value: list[object] = [("tok_from_tuple", 1735689600, "2025-01-01 00:00:00")]
+
+    class FakeTigerGraphConnection:
+        def __init__(self, host, graphname, username, password):
+            counters["init"] += 1
+            self.host = host
+            self.graphname = graphname
+            self.username = username
+            self.password = password
+            self.apiToken = None
+
+        def createSecret(self):
+            counters["createSecret"] += 1
+            return f"generated-secret-{counters['createSecret']}"
+
+        def getToken(self, secret):
+            counters["getToken"].append(secret)
+            return token_return_value[0]
+
+    fake_tg = types.ModuleType("pyTigerGraph")
+    fake_tg.TigerGraphConnection = FakeTigerGraphConnection
+    monkeypatch.setitem(sys.modules, "pyTigerGraph", fake_tg)
+
+    monkeypatch.setenv("TG_HOST", "https://tg.example.invalid")
+    monkeypatch.setenv("TG_USERNAME", "tigergraph")
+    monkeypatch.setenv("TG_PASSWORD", "tigergraph")
+    monkeypatch.setenv("TG_GRAPHNAME", "RepoGraph")
+    monkeypatch.setenv("TG_SECRET", "precreated-secret-abc")
+    monkeypatch.delenv("TG_API_TOKEN", raising=False)
+    app._create_cached_tg_conn.clear()
+
+    # 1. With TG_SECRET set and getToken() returning a tuple: zero createSecret calls, cached across runs.
+    conn1 = app.get_tg_conn()
+    conn2 = app.get_tg_conn()
+    assert conn1 is not None
+    assert conn1 is conn2
+    assert conn1.apiToken == "tok_from_tuple"
+    assert counters["init"] == 1
+    assert counters["createSecret"] == 0
+    assert counters["getToken"] == ["precreated-secret-abc"]
+
+    # 2. Without TG_SECRET and getToken() returning a str: createSecret called at most once due to caching.
+    monkeypatch.delenv("TG_SECRET", raising=False)
+    token_return_value[0] = "tok_plain_str"
+    app._create_cached_tg_conn.clear()
+
+    conn3 = app.get_tg_conn()
+    conn4 = app.get_tg_conn()
+    assert conn3 is not None
+    assert conn3 is conn4
+    assert conn3.apiToken == "tok_plain_str"
+    assert counters["createSecret"] == 1
+    assert counters["getToken"][-1] == "generated-secret-1"
+    app._create_cached_tg_conn.clear()

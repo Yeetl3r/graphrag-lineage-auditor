@@ -28,6 +28,28 @@ GROUND_TRUTH = (
 _LOCAL_GRAPH_CACHE: dict[str, CodeLineageGraph] = {}
 
 
+def _fallback_cache_resource(func: Any) -> Any:
+    """In-process resource cache fallback when Streamlit is not installed."""
+    cache: dict[tuple[Any, ...], Any] = {}
+
+    def wrapper(*args: Any, **kwargs: Any) -> Any:
+        key = (args, tuple(sorted(kwargs.items())))
+        if key not in cache:
+            cache[key] = func(*args, **kwargs)
+        return cache[key]
+
+    wrapper.clear = cache.clear  # type: ignore[attr-defined]
+    return wrapper
+
+
+try:
+    import streamlit as _st
+
+    _cache_resource = _st.cache_resource(show_spinner=False)
+except Exception:
+    _cache_resource = _fallback_cache_resource
+
+
 def _get_secret_or_env(key: str, default: str = "") -> str:
     """Read a config value from Streamlit secrets if available, else environment variables."""
     try:
@@ -44,8 +66,45 @@ def get_hf_token() -> str:
     return _get_secret_or_env("HF_TOKEN", "")
 
 
+def _extract_tg_token(token_result: Any) -> str:
+    """Normalize pyTigerGraph getToken() output (str, (token, expiry, ...) tuple, or dict)."""
+    if isinstance(token_result, str):
+        return token_result
+    if isinstance(token_result, (tuple, list)) and token_result:
+        return str(token_result[0])
+    if isinstance(token_result, dict) and "token" in token_result:
+        return str(token_result["token"])
+    return str(token_result) if token_result else ""
+
+
+@_cache_resource
+def _create_cached_tg_conn(
+    host: str,
+    graphname: str,
+    username: str,
+    password: str,
+    secret: str,
+    api_token: str = "",
+) -> Any:
+    """Create and authenticate a TigerGraphConnection once per configuration tuple."""
+    import pyTigerGraph as tg
+
+    conn = tg.TigerGraphConnection(
+        host=host,
+        graphname=graphname,
+        username=username,
+        password=password,
+    )
+    if api_token:
+        conn.apiToken = api_token
+    else:
+        effective_secret = secret or conn.createSecret()
+        conn.apiToken = _extract_tg_token(conn.getToken(effective_secret))
+    return conn
+
+
 def get_tg_conn() -> Any:
-    """Create a TigerGraph connection when TG_HOST is configured; otherwise return None."""
+    """Return a cached TigerGraph connection when TG_HOST is configured; otherwise None."""
     host = _get_secret_or_env("TG_HOST", "")
     if not host:
         return None
@@ -53,18 +112,18 @@ def get_tg_conn() -> Any:
     username = _get_secret_or_env("TG_USERNAME", "")
     password = _get_secret_or_env("TG_PASSWORD", "")
     graphname = _get_secret_or_env("TG_GRAPHNAME", "RepoGraph")
+    secret = _get_secret_or_env("TG_SECRET", "")
+    api_token = _get_secret_or_env("TG_API_TOKEN", "")
 
     try:
-        import pyTigerGraph as tg
-
-        conn = tg.TigerGraphConnection(
+        return _create_cached_tg_conn(
             host=host,
             graphname=graphname,
             username=username,
             password=password,
+            secret=secret,
+            api_token=api_token,
         )
-        conn.apiToken = conn.getToken(conn.createSecret())
-        return conn
     except Exception:
         return None
 

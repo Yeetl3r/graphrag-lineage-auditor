@@ -36,18 +36,22 @@ CREATE LOADING JOB load_repo_graph FOR GRAPH RepoGraph {
         $"type"
     ) USING SEPARATOR=",", HEADER="true", QUOTE="double", EOL="\n";
 
+    -- TigerGraph 3.x/4.x loading job WHERE clauses use C++-style relational string
+    -- operators on column tokens. Because ASCII '`' (0x60) immediately follows '_' (0x5F),
+    -- `>= "FUNC_" AND < "FUNC`"` matches exactly IDs prefixed with "FUNC_", and
+    -- `>= "PRMPT_" AND < "PRMPT`"` matches exactly IDs prefixed with "PRMPT_".
     LOAD e_resides_in TO EDGE RESIDES_IN VALUES (
         $"source" Function,
         $"target" File,
         $"type"
-    ) WHERE $"source" LIKE "FUNC_%"
+    ) WHERE $"source" >= "FUNC_" AND $"source" < "FUNC`"
       USING SEPARATOR=",", HEADER="true", QUOTE="double", EOL="\n";
 
     LOAD e_resides_in TO EDGE RESIDES_IN VALUES (
         $"source" Prompt,
         $"target" File,
         $"type"
-    ) WHERE $"source" LIKE "PRMPT_%"
+    ) WHERE $"source" >= "PRMPT_" AND $"source" < "PRMPT`"
       USING SEPARATOR=",", HEADER="true", QUOTE="double", EOL="\n";
 
     LOAD e_injects_context TO EDGE INJECTS_CONTEXT VALUES (

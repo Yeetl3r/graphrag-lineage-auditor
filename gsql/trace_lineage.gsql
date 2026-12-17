@@ -59,7 +59,7 @@ CREATE QUERY trace_lineage(
     ELSE
         -- Default to highest-distance upstream callers that can reach a target prompt
         StartFuncs = SELECT f FROM AllFuncs:f
-            WHERE f.@visited_bwd == TRUE AND f.inDegree("CALLS") == 0
+            WHERE f.@visited_bwd == TRUE AND f.outdegree("CALLED_BY") == 0
             ACCUM
                 f.@visited_fwd += TRUE,
                 f.@dist_from_start += 0;

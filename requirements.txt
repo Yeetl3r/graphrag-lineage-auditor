@@ -2,6 +2,7 @@ streamlit
 langchain
 langchain-community
 langchain-huggingface
+langchain-text-splitters
 huggingface_hub
 chromadb
 sentence-transformers

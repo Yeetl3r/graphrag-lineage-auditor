@@ -1,5 +1,7 @@
 # graphrag-lineage-auditor
 
+[![CI](https://github.com/Yeetl3r/graphrag-lineage-auditor/actions/workflows/ci.yml/badge.svg)](https://github.com/Yeetl3r/graphrag-lineage-auditor/actions/workflows/ci.yml)
+
 A benchmark and auditing tool for one concrete question: can explicit graph traversal reconstruct multi-hop code-to-prompt lineage chains that single-hop text retrieval misses?
 
 The repository includes:
@@ -101,7 +103,7 @@ python -m src.benchmark --output results/benchmark_results.json --seed 42 --repe
 
 ```bash
 pip install -r requirements.txt
-python src/baselines.py          # builds data/chroma_db from data/*.csv
+python -m src.baselines          # builds data/chroma_db from data/*.csv
 streamlit run app.py
 ```
 
@@ -113,6 +115,7 @@ HF_TOKEN = "..."
 TG_HOST = "..."
 TG_USERNAME = "..."
 TG_PASSWORD = "..."
+TG_SECRET = "..."                # Recommended: pre-created TigerGraph secret (cached via @st.cache_resource)
 TG_GRAPHNAME = "RepoGraph"
 ```
 
